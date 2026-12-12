@@ -4,7 +4,8 @@
 Usage:
   umbraco-site.py accounts <site address> < password     make (or put back) the accounts of the back office, the
                                                           member group and the member below
-  umbraco-site.py cancel <site address> < password       delete them again (the installer's account stays)
+  umbraco-site.py cancel <site address> < password       delete them again (the installer's account stays; an account
+                                                          that has logged in is disabled: the site keeps it)
   umbraco-site.py counts <site address> < password       what the site holds, one line each (a run of the suite must
                                                           leave it as it found it)
   umbraco-site.py tidy <site address> < password         remove what a stopped run may leave: the documents and the
@@ -159,8 +160,15 @@ def cancel(site):
     for spec in USERS[1:]:
         user = site.user_by_email(spec['email'])
         if user:
-            site.call('DELETE', '/user/%s' % user['id'])
-            print('  %s deleted' % spec['email'])
+            # A user who has logged in stays in the site's history: the site refuses to delete it, and it is disabled.
+            answer = site.call('DELETE', '/user/%s' % user['id'], ok=(200, 204, 400))
+            if answer.get('operationStatus') == 'CannotDeleteUserWithLoginHistory':
+                site.call('POST', '/user/disable', {'userIds': [{'id': user['id']}]})
+                print('  %s disabled (it has logged in, so the site keeps it for its history)' % spec['email'])
+            elif answer.get('status') == 400:
+                raise SystemExit('DELETE /user/%s answered 400: %s' % (user['id'], answer.get('detail', '')))
+            else:
+                print('  %s deleted' % spec['email'])
     existing = next((m for m in site.items('/filter/member?skip=0&take=100&filter=' + urllib.request.quote(MEMBER['email']))
                      if m.get('email', '').lower() == MEMBER['email']), None)
     if existing:
