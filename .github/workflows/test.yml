@@ -30,15 +30,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          # 19.0.0: the current release. 24: the lowest Node.js the pack's engines field accepts; 26: the latest LTS.
-          - release: '19.0.0'
-            node: '24'
-          - release: '19.0.0'
-            node: '26'
-          # 17.9.0: the current release of the long-term-support line.
-          - release: '17.9.0'
-            node: '24'
+        # 19.0.0: the current release. 24: the lowest Node.js the pack's engines field accepts; 26: the latest LTS.
+        release: ['19.0.0']
+        node: ['24', '26']
     env:
       HEADLESS: 'true'
       FORCE_COLOR: '1'

@@ -15,9 +15,9 @@
 # Settings (environment variables, all optional):
 #   PROJECT_NAME      the DDEV project name                                          (default umbracosteps)
 #   SITE_DIR          the project folder                                             (default a new temporary folder)
-#   UMBRACO_VERSION   the release of the official templates, and so of the site: 19.0.0, the current one, or a
-#                     17.x release, the long-term-support line                       (default 19.0.0)
-#   DOTNET_VERSION    the .NET release of the SDK image: 11.0 for Umbraco 18 and 19, 10.0 for 17
+#   UMBRACO_VERSION   the release of the official templates, and so of the site: a 19.x release (the 17.x
+#                     long-term-support line signs in to its API with tokens: not covered)  (default 19.0.0)
+#   DOTNET_VERSION    the .NET release of the SDK image: 11.0 for Umbraco 19
 #                                                                                    (default: from UMBRACO_VERSION)
 #   STARTER_KIT_VERSION  the release of the official starter kit, of the same major release as the site
 #                     (the templates of 19.0.0 name the starter kit 18.0.0, which cannot go with 19)
@@ -56,7 +56,6 @@ PORT="5000"
 case "$UMBRACO_VERSION" in [0-9]*.[0-9]*.[0-9]*) ;; *) echo "UMBRACO_VERSION is a release such as 19.0.0, not ${UMBRACO_VERSION}." >&2; exit 1 ;; esac
 if [ -z "${DOTNET_VERSION:-}" ]; then
   case "${UMBRACO_VERSION%%.*}" in
-    17) DOTNET_VERSION="10.0" ;;
     *) DOTNET_VERSION="11.0" ;;
   esac
 fi

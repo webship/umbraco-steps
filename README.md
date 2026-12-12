@@ -38,8 +38,7 @@ The pack tests the open-source release only: no paid add-on, no cloud service, n
 CI builds a real site with [DDEV](https://ddev.com) on the runner (the official templates 19.0.0 with the official
 starter kit, installed unattended on SQLite and run in the Production environment, the accounts and the member of the
 suite), runs the whole suite against it twice on every push and pull request, checks after each run that the site
-holds what it held before, then runs the assertions that must fail. A second lane does the same on 17.9.0, the
-long-term-support line. See [The test site](#the-test-site) and [`.github/workflows/test.yml`](.github/workflows/test.yml).
+holds what it held before, then runs the assertions that must fail. See [The test site](#the-test-site) and [`.github/workflows/test.yml`](.github/workflows/test.yml).
 
 ## Logging in first
 
@@ -249,7 +248,9 @@ The site script reads the password on stdin, never on a command line. `COUNTS_ON
 (documents, the recycle bins, media, document types, members, member groups, users, user groups);
 `ACCOUNTS_ONLY=1` puts the accounts back.
 
-`UMBRACO_VERSION=17.9.0` builds the long-term-support line (on the .NET 10 SDK).
+The pack is proven on the 19.x line, whose back office keeps its session in a cookie. The long-term-support line
+(17.x) signs in to its Management API with tokens instead, and its starter kit's pages are not published by the
+install: the pack does not cover it yet.
 
 ## Learned from the platform's own tests
 
