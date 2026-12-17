@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/umbraco-steps",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Cucumber step definitions for Umbraco, the open-source .NET CMS, a pack for webship-js (Playwright and Cucumber): signing in to the back office and its refusals, the sections and the menu a user group sees, the content tree (create, edit, save and publish, unpublish, preview, move to the recycle bin), rollback to an earlier version, scheduled publishing, the media library (folders, upload), members and member groups, document types and users read only, and the starter kit's front end (navigation, the blog and its pages, the contact form). What a scenario makes is removed at its end.",
   "main": "tests/step-definitions/umbraco-helpers.js",
   "files": [
