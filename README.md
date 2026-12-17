@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/umbraco-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/umbraco-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/umbraco-steps) · [GitHub](https://github.com/webship/umbraco-steps) · [Issues](https://github.com/webship/umbraco-steps/issues) · [Changelog](https://github.com/webship/umbraco-steps/blob/2.0.x/CHANGELOG.md) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Umbraco CMS, the open-source .NET content management system (MIT), with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what people do in the back office and on the site:
@@ -156,6 +160,16 @@ npx cucumber-js tests/features/content.feature                 # one feature
 CUCUMBER_TAGS=@library npx cucumber-js                         # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/umbraco-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-umbraco`](https://github.com/webship/workspace-umbraco) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-umbraco#install).
+
 ## Steps
 
 Each step's JSDoc in [`tests/step-definitions/`](tests/step-definitions) gives five ways to write it and what it says
@@ -223,6 +237,18 @@ when it fails.
 - The preview sets a cookie: in the same browser, the site shows the draft at its address until the preview ends.
 - The templates of 19.0.0 name the starter kit 18.0.0, which cannot go with 19: the build pins the starter kit to the
   site's release.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Umbraco (the build makes them with its own tools).
+
+| User | Role in Umbraco | What they can do |
+| --- | --- | --- |
+| `administrator` | Administrators | Everything |
+| `editor` | Editors | Creates, updates and publishes content |
+| `writer` | Writers | Creates and updates content, cannot publish |
+
+Roles as Umbraco documents them: https://docs.umbraco.com/umbraco-cms/fundamentals/data/users/
 
 ## Test users
 
